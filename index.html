@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Pastell Taschenrechner</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #d6f3ff, #fff1c9);
+    font-family: Arial, sans-serif;
+}
+
+.calculator {
+    width: 320px;
+    padding: 25px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 18px;
+    background: #ffffff;
+    font-size: 2rem;
+    text-align: right;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    filter: brightness(1.05);
+}
+
+/* Jede Taste eigene Pastellfarbe */
+.b1  { background: #ffadad; }
+.b2  { background: #ffd6a5; }
+.b3  { background: #fdffb6; }
+.b4  { background: #caffbf; }
+.b5  { background: #9bf6ff; }
+.b6  { background: #a0c4ff; }
+.b7  { background: #bdb2ff; }
+.b8  { background: #ffc6ff; }
+.b9  { background: #fffffc; }
+.b10 { background: #d0f4de; }
+.b11 { background: #e4c1f9; }
+.b12 { background: #f694c1; }
+.b13 { background: #cdb4db; }
+.b14 { background: #bde0fe; }
+.b15 { background: #a2d2ff; }
+.b16 { background: #ffafcc; }
+.b17 { background: #fdfcdc; }
+.b18 { background: #caf0f8; }
+.b19 { background: #f1c0e8; }
+.b20 { background: #b9fbc0; }
+
+.equal {
+    grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+
+    <div class="buttons">
+        <button class="b1" onclick="clearDisplay()">C</button>
+        <button class="b2" onclick="deleteLast()">⌫</button>
+        <button class="b3" onclick="addToDisplay('/')">÷</button>
+        <button class="b4" onclick="addToDisplay('*')">×</button>
+
+        <button class="b5" onclick="addToDisplay('7')">7</button>
+        <button class="b6" onclick="addToDisplay('8')">8</button>
+        <button class="b7" onclick="addToDisplay('9')">9</button>
+        <button class="b8" onclick="addToDisplay('-')">−</button>
+
+        <button class="b9" onclick="addToDisplay('4')">4</button>
+        <button class="b10" onclick="addToDisplay('5')">5</button>
+        <button class="b11" onclick="addToDisplay('6')">6</button>
+        <button class="b12" onclick="addToDisplay('+')">+</button>
+
+        <button class="b13" onclick="addToDisplay('1')">1</button>
+        <button class="b14" onclick="addToDisplay('2')">2</button>
+        <button class="b15" onclick="addToDisplay('3')">3</button>
+        <button class="b16" onclick="calculate()">=</button>
+
+        <button class="b17" onclick="addToDisplay('0')">0</button>
+        <button class="b18" onclick="addToDisplay('.')">.</button>
+        <button class="b19 equal" onclick="calculate()">Rechnen</button>
+    </div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function addToDisplay(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Fehler";
+    }
+}
+</script>
+
+</body>
+</html>
